@@ -160,6 +160,10 @@ esac
 # Conditional guard to prevent errors when .env.sdi does not exist
 [ -f ~/.env.sdi ] && source "$HOME/.env.sdi"
 
+# Homelab specific stuff
+# Conditional guard to prevent errors when .env.homelab does not exist
+[ -f ~/.env.homelab ] && source "$HOME/.env.homelab"
+
 # WARN: Must be at end
 # WARN: Must be at end
 # WARN: Must be at end
