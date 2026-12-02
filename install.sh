@@ -40,6 +40,7 @@ rm ~/.gitignore
 ln -fs ~/dev/dotfiles/bash/.bashrc ~
 ln -fs ~/dev/dotfiles/bash/.bash_aliases ~
 ln -fs ~/dev/dotfiles/bash/.gitignore ~
+ln -fs ~/dev/dotfiles/bash/unlock-brave.sh ~
 
 # Fonts
 if command -v apt &>/dev/null || command -v dnf &>/dev/null; then
