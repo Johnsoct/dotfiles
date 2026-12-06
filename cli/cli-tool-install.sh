@@ -141,6 +141,11 @@ if ! command -v go --version >/dev/null 2>&1; then
     fi
 fi
 
+# Golangci-lint
+if ! command -v golangci-lint --version >/dev/null 2>&1; then
+    curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.15.0
+fi
+
 # Hammerspoon
 if ! command -v hs >/dev/null 2>&1; then
     if [ "$(uname -s)" = "Darwin" ]; then
