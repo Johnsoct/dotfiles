@@ -1,0 +1,65 @@
+{
+    "compilerOptions": {
+        "allowJs": false,
+        "allowSyntheticDefaultImports": true,
+        "target": "ESNext",
+        "useDefineForClassFields": true,
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "noImplicitAny": true,
+        "strict": true,
+        "jsx": "preserve",
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "esModuleInterop": true,
+        "lib": [
+            "ESNext",
+            "DOM",
+            "DOM.Iterable"
+        ],
+        "skipLibCheck": true,
+        "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
+        "paths": {
+            "@/*": [
+                "./*"
+            ],
+            "@agg/*": [
+                "./src/agg/*"
+            ],
+            "@core/*": [
+                "./src/core/*"
+            ],
+            "@coreApi/*": [
+                "./src/core/api/*"
+            ],
+            "@coreBase/*": [
+                "./src/core/components/base/*"
+            ],
+            "@coreStyles/*": [
+                "./src/core/styles/*"
+            ],
+            "@coreTypes/*": [
+                "./src/core/types/*"
+            ],
+            "@coreUtilities/*": [
+                "./src/core/utility/*"
+            ],
+            "@cypress/*": [
+                "./cypress/*"
+            ],
+            "@modules/*": [
+                "./src/modules/*"
+            ],
+            "@src/*": [
+                "./src/*"
+            ],
+            "@vitest/*": [
+                "./vitest/*"
+            ]
+        },
+        "types": [
+            "vite/client",
+            "node"
+        ]
+    }
+}

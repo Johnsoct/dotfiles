@@ -1,41 +1,36 @@
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath } from "node:url";
+import { loadEnv } from "vite";
+import {
+    defineConfig,
+    mergeConfig,
+} from "vitest/config";
 
-import { defineConfig } from 'vitest/config';
+import viteConfig from "./vite.config.ts";
 
-// Types
-import 'vitest/config';
+export default defineConfig((configEnv) => {
+    const { mode } = configEnv;
+    const baseConfig = viteConfig(configEnv);
 
-export default defineConfig({
-    resolve: {
-        alias: {
-            '@': fileURLToPath(new URL('./src', import.meta.url)),
-            '@base': fileURLToPath(new URL('./src/components/base', import.meta.url)),
-            '@composables': fileURLToPath(new URL('./src/composables', import.meta.url)),
-            '@cypress': fileURLToPath(new URL('./cypress', import.meta.url)),
-            '@privateStyles': fileURLToPath(new URL('./src/styles/private', import.meta.url)),
-            '@styles': fileURLToPath(new URL('./src/styles/public', import.meta.url)),
-            '@ts': fileURLToPath(new URL('./types', import.meta.url)),
-            '@utility': fileURLToPath(new URL('./src/utility', import.meta.url)),
-        },
-    },
-    test: {
-        environment: 'jsdom',
-        exclude: [
-            '**/node_modules/**',
-            '**/dist/**',
-            '**/.{idea,git,cache,output,temp}/**',
-            '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build}.config.*',
-            'cypress/**',
-            'e2e/**',
-            'src/components/__tests__/**',
-        ],
-        expect: {
-            requireAssertions: true,
-        },
-        globals: true,
-        include: [
-            'vitest/**/*.test.ts',
-        ],
-        root: fileURLToPath(new URL('./', import.meta.url)),
-    },
+    return mergeConfig(
+        baseConfig,
+        defineConfig({
+            test: {
+                // Point Vitest to where our test files are > excluding files === performance gains
+                dir: "./vitest",
+                // Loads ENV variables from ENV files in ./ (root)
+                env: {
+                    ...loadEnv(mode, process.cwd(), ""),
+                    // v4 Vitest moved away from vite-node for it's environment variable management
+                    // So we need to explicitly declare the built-in Vite variables (that we use)
+                    BASE_URL: baseConfig.base ?? "",
+                    MODE: mode,
+                },
+                environment: "jsdom",
+                // Prevents conflicts with Cypress types
+                globals: true,
+                // Ensure Vitest knows where the root is for resolving paths
+                root: fileURLToPath(new URL("./", import.meta.url)),
+            },
+        })
+    );
 });

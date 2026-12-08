@@ -1,12 +1,18 @@
 {
-    "extends": "../tsconfig.json",
-    "include": [
-        "./**/*.test.ts"
-    ],
     "compilerOptions": {
-        "tsBuildInfoFile": "../node_modules/.tmp/tsconfig.vitest.tsbuildinfo",
         "types": [
+            "vite/client",
             "vitest/globals"
         ]
-    }
+    },
+    "exclude": [
+        "../node_modules",
+        "../dist"
+    ],
+    "extends": "../tsconfig.compileroptions.json",
+    "include": [
+        "../agg.d.ts",
+        "../env.d.ts",
+        "./**/*.test.ts"
+    ]
 }

@@ -1,4 +1,5 @@
 export default {
+    // WARN: do NOT declare the "fix" option - it completely breaks the config
     defaultSeverity: "error",
     extends: [
         "stylelint-config-standard",
@@ -6,16 +7,15 @@ export default {
         "stylelint-config-html/vue",
         "stylelint-config-standard-vue/scss",
     ],
-    fix: true,
     ignoreFiles: [
-        "dist/**/*",
         "documentation/**/*",
         "node_modules/**/*",
         "public/**/*",
+        "**/dist/**/*",
         "**/index.css",
         "**/normalize.css",
         "**/*.map",
-        "**/*.{html,js,json,map,min.css,md,ts}"
+        "**/*.{html,js,json,map,min.css,md,ts,png,gif,jpg,jpeg,svg,yml,yaml}"
     ],
     plugins: [
         "@stylistic/stylelint-plugin",
