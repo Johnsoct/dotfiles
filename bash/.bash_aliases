@@ -16,6 +16,10 @@ alias pn="pnpm"
 alias pnif="pnpm i --frozen-lockfile"
 alias pr="pnpm run"
 
+# Claude
+alias claude-personal="CLAUDE_CONFIG_DIR=~/.claude-personal claude"
+alias claude-work="CLAUDE_CONFIG_DIR=~/.claude-work claude"
+
 # LINUX
 if [ "$(uname -s)" != "Darwin" ]; then
     alias battery="upower -i $(upower -e | grep BAT)"
