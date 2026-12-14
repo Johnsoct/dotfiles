@@ -156,13 +156,25 @@ case ":$PATH:" in
 esac
 # pnpm end
 
-# SDI specific stuff
-# Conditional guard to prevent errors when .env.sdi does not exist
-[ -f ~/.env.sdi ] && source "$HOME/.env.sdi"
+# All variables loaded (i.e. `export`) when Claude Code starts is exposed to Claude
+if [ -z "$CLAUDECODE" ]; then
+    # SDI specific stuff
+    # Conditional guard to prevent errors when .env.sdi does not exist
+    # NOTE: no longer needed with `pnpm` environment variable's set in user's local config
+    # [ -f ~/.env.sdi ] && source "$HOME/.env.sdi"
 
-# Homelab specific stuff
-# Conditional guard to prevent errors when .env.homelab does not exist
-[ -f ~/.env.homelab ] && source "$HOME/.env.homelab"
+    # Homelab specific stuff
+    # Conditional guard to prevent errors when .env.homelab does not exist
+    [ -f ~/.env.homelab ] && source "$HOME/.env.homelab"
+fi
+
+# This removes the sourcing of the ENV files when CLAUDECODE=1 (ClaudeCode is running) this Bash environment
+claude() {
+    local unset_args
+    unset_args=$(sed -nE 's/^[[:space]]*(export\s+)?([A-Za-z_][A-Za-z0-9_]*)=.*/-u \2/p' \
+        ~/.env.sdi ~/.env.homelab 2>/dev/null)
+    env $unset_args claude "$@"
+}
 
 # WARN: Must be at end
 # WARN: Must be at end
