@@ -1,0 +1,36 @@
+{
+    "permissions": {
+        "deny": [
+            "Bash(cat:*.env*)",
+            "Bash(declare -p:*)",
+            "Bash(env)",
+            "Bash(env:*)",
+            "Bash(export -p)",
+            "Bash(git add:*)",
+            "Bash(git cherry-pick:*)",
+            "Bash(git commit:*)",
+            "Bash(git merge:*)",
+            "Bash(git push:*)",
+            "Bash(git rebase:*)",
+            "Bash(git reset:*)",
+            "Bash(npm config:*)",
+            "Bash(pnpm config:*)",
+            "Bash(printenv:*)",
+            "Bash(set)",
+            "Edit(**/.env)",
+            "Edit(**/.env.*)",
+            "Edit(**/.npmrc)",
+            "Edit(~/.config/envman/**)",
+            "Edit(~/.config/pnpm/**)",
+            "Edit(~/.env.*)",
+            "Edit(~/.npmrc)",
+            "Read(**/.env)",
+            "Read(**/.env.*)",
+            "Read(**/.npmrc)",
+            "Read(~/.config/envman/**)",
+            "Read(~/.config/pnpm/**)",
+            "Read(~/.env.*)",
+            "Read(~/.npmrc)"
+        ]
+    }
+}

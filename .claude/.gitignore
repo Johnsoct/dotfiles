@@ -1,0 +1,18 @@
+# Claude Code config dirs (.claude-personal, .claude-work, ...):
+# ignore everything, then allowlist only the portable files.
+/.claude-*/*
+
+!/.claude-*/settings.json
+!/.claude-*/CLAUDE.md
+!/.claude-*/keybindings.json
+!/.claude-*/agents/
+!/.claude-*/commands/
+!/.claude-*/hooks/
+!/.claude-*/skills/
+# skills synced down from claude.ai are re-downloaded automatically
+/.claude-*/skills/synced/
+
+# Never commit these, wherever they end up
+.credentials.json
+.claude.json
+settings.local.json

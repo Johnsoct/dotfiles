@@ -42,6 +42,14 @@ ln -fs ~/dev/dotfiles/bash/.bash_aliases ~
 ln -fs ~/dev/dotfiles/bash/.gitignore ~
 ln -fs ~/dev/dotfiles/bash/unlock-brave.sh ~
 
+# Claude
+rm ~/.claude/settings.json
+rm ~/.claude-personal/settings.json
+rm ~/.claude-work/settings.json
+ln -fs ~/dev/dotfiles/.claude/settings.json ~/.claude/settings.json
+ln -fs ~/dev/dotfiles/.claude/.claude-personal/settings.json ~/.claude-personal/settings.json
+ln -fs ~/dev/dotfiles/.claude/.claude-work/settings.json ~/.claude-work/settings.json
+
 # Fonts
 if command -v apt &>/dev/null || command -v dnf &>/dev/null; then
     mkdir -p ~/.local/share/fonts
