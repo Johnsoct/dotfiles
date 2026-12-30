@@ -16,7 +16,9 @@ return {
 
                     bash = { "shfmt" },
                     css = { "stylelint" },
-                    go = { "gopls" },
+                    -- goimports is gopls + import tools
+                    -- https://pkg.go.dev/golang.org/x/tools/cmd/goimports
+                    go = { "goimports" },
                     html = { "eslint_d" },
                     javascript = { "eslint_d" },
                     json = { "fixjson" },
