@@ -17,7 +17,15 @@ return {
             ---------------
             ---MARKDOWN---
             ---------------
+            --- These are just markdownlint CLI arguments, e.g.
+            --- `markdownlint --stdin --config <path> --disable MD013 MD024 --`
+            ---
+            --- NOTE: --config and --disable override a project's own `.markdownlint.json`.
+            --- To let project configs win, move markdownlint.json to `~/.markdownlintrc`,
+            --- add the disabled rules to it (`"MD013": false`), and remove both flags here.
             vim.list_extend(lint.linters.markdownlint.args, {
+                "--config",
+                vim.fn.stdpath("config") .. "/lua/config/plugins/markdownlint.json",
                 "--disable",
                 "MD013",
                 "MD024",
